@@ -1,6 +1,6 @@
 {
-  // The name must stay "ppt": it is part of the app's address, and PPTs saved on the tablet belong to that address.
-  "name": "ppt",
+  // The name must stay "pptclass": it is part of the app's address, and PPTs saved on the tablet belong to that address.
+  "name": "pptclass",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
