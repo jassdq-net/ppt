@@ -1,0 +1,11 @@
+{
+  // The name must stay "ppt": it is part of the app's address, and PPTs saved on the tablet belong to that address.
+  "name": "ppt",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Where the class lists are kept. Cloudflare creates it with the first deployment.
+  "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ClassLists" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ClassLists"] }]
+}
