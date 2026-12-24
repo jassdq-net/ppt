@@ -23,13 +23,36 @@
     <ul id="recent"></ul>
     <p id="empty">Files you open are kept here, so you can open them again without internet.</p>
   </section>
+  <section>
+    <h2>My classes</h2>
+    <ul id="classes"></ul>
+    <p id="noclasses">Upload an Excel or CSV file with the columns Division, Roll No and Name.</p>
+    <div class="acts"><button id="upload" class="ghost">Upload student list</button><button id="addclass" class="ghost">Type a list</button><a id="sample" class="ghost" href="./student-list-sample.xlsx" download>Sample file</a></div>
+    <div class="sync"><span id="syncstate"></span> <button id="syncon" class="ghost">Use on all my devices</button><button id="syncoff" class="ghost" hidden>Stop sync here</button></div>
+  </section>
   <section class="more">
     <button id="font" class="ghost">Add a font</button>
     <span id="fontlist"></span>
   </section>
   <input type="file" id="file" hidden accept=".pptx,.ppsx,.pptm,.ppsm,.potx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.slideshow,application/vnd.ms-powerpoint">
+  <input type="file" id="listfile" hidden accept=".xlsx,.csv,.txt,.tsv,.xls,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
   <input type="file" id="fontfile" hidden accept=".ttf,.otf,font/ttf,font/otf">
 </main>
+<div id="syncbox" class="dialog" hidden role="dialog" aria-label="Use on all my devices">
+  <form>
+    <label>Class password <input id="spass" type="password" autocomplete="current-password" required></label>
+    <p>This is the CLASS_PASSWORD you set in Cloudflare. You enter it once on each device.</p>
+    <p id="serror" role="alert"></p>
+    <div class="acts"><button type="submit" id="sgo" class="save">Connect</button><button type="button" id="scancel" class="ghost">Cancel</button></div>
+  </form>
+</div>
+<div id="editor" class="dialog" hidden role="dialog" aria-label="Student list">
+  <form>
+    <label>Class or division <input id="ename" maxlength="40" required placeholder="8 A"></label>
+    <label>Students, one on each line: roll number, then name <textarea id="elist" rows="12" spellcheck="false" placeholder="1 First student&#10;2 Second student"></textarea></label>
+    <div class="acts"><button type="submit" class="save">Save</button><button type="button" id="ecancel" class="ghost">Cancel</button></div>
+  </form>
+</div>
 
 <div id="show" hidden>
   <div id="stage"><div id="slide"></div><div id="board" hidden></div><div id="inkhost"></div><div id="laser" hidden></div><div id="spot" hidden></div><div id="curtain" hidden><span>Drag to reveal</span></div></div>
@@ -49,8 +72,9 @@
     <div class="row"><button id="tgo" class="main">Start</button><button id="tadd">+1 min</button><button data-close="timer">Close</button></div>
   </div>
   <div id="pick" class="card" hidden>
+    <div class="row" id="pwho"><select id="pclass" aria-label="Class"></select><label id="pcount">Students <input id="pmax" type="number" inputmode="numeric" min="1" max="999" value="40"></label></div>
     <output id="pnum">?</output>
-    <label>Students in class <input id="pmax" type="number" inputmode="numeric" min="1" max="999" value="40"></label>
+    <output id="pname"></output>
     <div class="row"><button id="pgo" class="main">Pick</button><button data-close="pick">Close</button></div>
   </div>
   <nav id="bar">
