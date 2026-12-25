@@ -1,11 +1,13 @@
 {
-  // The name must stay "ppt": it is part of the app's address, and PPTs saved on the tablet belong to that address.
-  "name": "ppt",
+  // The name must stay "pptclass": it is part of the app's address, and PPTs saved on the tablet belong to that address.
+  "name": "pptclass",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   // Where the class lists are kept. Cloudflare creates it with the first deployment.
   "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ClassLists" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ClassLists"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ClassLists"] }],
+  // Trial copies that Cloudflare makes for a pull request get their own empty store, never the real lists.
+  "previews": { "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ClassLists" }] } }
 }

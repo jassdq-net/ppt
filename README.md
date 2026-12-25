@@ -2,9 +2,9 @@
 
 ## 1. Cloudflare-ലേക്ക് എത്തിക്കുക
 
-ആപ്പ് ഈ GitHub repository-യിൽ നിന്നാണ് Cloudflare-ലേക്ക് പോകുന്നത്. Worker-ന്റെ പേര് `ppt`, അതിനാൽ വിലാസം മാറില്ല, ടാബിൽ സേവ് ചെയ്ത PPT-കളും പോകില്ല.
+ആപ്പ് ഈ GitHub repository-യിൽ നിന്നാണ് Cloudflare-ലേക്ക് പോകുന്നത്. Worker-ന്റെ പേര് `pptclass`, അതിനാൽ വിലാസം മാറില്ല, ടാബിൽ സേവ് ചെയ്ത PPT-കളും പോകില്ല.
 
-**ഒരിക്കൽ മാത്രം:** [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) > **ppt** > **Settings** > **Builds** > **Connect** എടുത്ത് `jassdq-net/ppt` തിരഞ്ഞെടുക്കുക. Branch `main`, Build command ഒഴിച്ചിടുക, Deploy command `npx wrangler deploy`. ഇതിനകം connect ചെയ്തിട്ടുണ്ടെങ്കിൽ ഒന്നും ചെയ്യേണ്ട.
+**ഒരിക്കൽ മാത്രം:** [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) > **pptclass** > **Settings** > **Builds** > **Connect** എടുത്ത് `jassdq-net/ppt` തിരഞ്ഞെടുക്കുക. Branch `main`, Build command ഒഴിച്ചിടുക, Deploy command `npx wrangler deploy`. ഇതിനകം connect ചെയ്തിട്ടുണ്ടെങ്കിൽ ഒന്നും ചെയ്യേണ്ട.
 
 പിന്നീട് `main`-ൽ വരുന്ന ഓരോ മാറ്റവും തനിയെ ആപ്പിലെത്തും. Worker-ന്റെ **Deployments** പേജിൽ അത് കാണാം.
 
@@ -20,6 +20,7 @@
 |---|---|
 | അടുത്ത അനിമേഷൻ / സ്ലൈഡ് | സ്ക്രീനിൽ ടാപ്പ് ചെയ്യുക (കീബോർഡിൽ Tab, Space, →) |
 | പിന്നോട്ട് | വലത്തോട്ട് സ്വൈപ്പ്, അല്ലെങ്കിൽ ‹ |
+| ഏത് ടൂൾ എടുത്താലും | സ്ക്രീനിന്റെ വലത്തേ പകുതിയിൽ ഡബിൾ ടാപ്പ് = Next, ഇടത്തേ പകുതിയിൽ ഡബിൾ ടാപ്പ് = Previous |
 | ലിങ്ക് തുറക്കാൻ | **Tap** ടൂളിൽ ആയിരിക്കുമ്പോൾ ലിങ്കിൽ ടാപ്പ് ചെയ്യുക |
 | എഴുതാൻ | **Pen** / **Highlight** / **Erase**. മുന്നോട്ട് പോകാൻ › |
 | വര, അമ്പടയാളം, ചതുരം, വൃത്തം | **Pen** എടുത്താൽ മുകളിൽ കാണാം |
@@ -43,7 +44,7 @@
 
 ## 5. പട്ടിക എല്ലാ ഉപകരണത്തിലും കിട്ടാൻ (Sync)
 
-1. **പാസ്‌വേഡ് നൽകുക (ഒരിക്കൽ മാത്രം):** Cloudflare-ൽ **Workers & Pages** > **ppt** > **Settings** > **Variables and Secrets** > **Add**. Type **Secret**, പേര് `CLASS_PASSWORD`, Value-ൽ താങ്കളുടെ പാസ്‌വേഡ് (കുറഞ്ഞത് 10 അക്ഷരം, എളുപ്പം ഊഹിക്കാൻ പറ്റാത്തത്). **Deploy** അമർത്തുക. പുതിയ പതിപ്പ് Cloudflare-ൽ എത്തിയ ശേഷമേ ഇത് ചെയ്യാൻ കഴിയൂ.
+1. **പാസ്‌വേഡ് നൽകുക (ഒരിക്കൽ മാത്രം):** Cloudflare-ൽ **Workers & Pages** > **pptclass** > **Settings** > **Variables and Secrets** > **Add**. Type **Secret**, പേര് `CLASS_PASSWORD`, Value-ൽ താങ്കളുടെ പാസ്‌വേഡ് (കുറഞ്ഞത് 10 അക്ഷരം, എളുപ്പം ഊഹിക്കാൻ പറ്റാത്തത്). **Deploy** അമർത്തുക. പുതിയ പതിപ്പ് Cloudflare-ൽ എത്തിയ ശേഷമേ ഇത് ചെയ്യാൻ കഴിയൂ.
 2. **ഓരോ ഉപകരണത്തിലും ഒരിക്കൽ:** ആപ്പ് തുറന്ന് My classes-ന് താഴെ **Use on all my devices** അമർത്തി ആ പാസ്‌വേഡ് നൽകുക.
 
 ഇനി PC-യിൽ പട്ടിക അപ്‌ലോഡ് ചെയ്താൽ മറ്റ് ഉപകരണങ്ങളിൽ ആപ്പ് തുറക്കുമ്പോൾ അത് വരും. ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോൾ അവസാനം കിട്ടിയ പട്ടിക ഉപയോഗിക്കാം.
